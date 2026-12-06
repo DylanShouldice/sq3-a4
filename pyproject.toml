@@ -1,7 +1,24 @@
 [build-system]
 requires=["setuptools>=61"]
 build-backend="setuptools.build_meta"
+
 [project]
 name="movie-booking-system"
 version="1.0.0"
-description="Assignment starter repository"
+description="Movie Ticket System Pkg - A4 SQ3"
+readme = "README.md"                            # Ports README into pythons pkg sytstem.
+requires-python = ">=3.8"                       # Version control.
+authors = [
+    { name = "Dylan Shouldice-Jacobs", email = "dshouldicejacob5799@conestogac.on.ca" }, 
+]
+
+dependencies = []                               # Explicitly state no dependencies.
+[project.optional-dependencies]                 # Dev dependencies etc.
+dev = ["pytest", "build", "twine"]
+
+[tool.setuptools.packages.find]                 # Look here for pkg sources, dont include tests, etc.
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
